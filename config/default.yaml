@@ -1,0 +1,97 @@
+# RA-HFRL v10 - default configuration (documentation, generated from the code)
+#
+# The Python code is the source of truth: these are the defaults of pytorch/hierarchical_train.py::run_hierarchical_training,
+# i.e. the PROPOSED method.  Experiments override them per condition in scripts/run_studies.py (see the registry there).
+# Nothing reads this file; it exists so the settings can be quoted in the thesis.
+
+simulation:   # simulation
+  n_nodes: 60
+  traffic_load: medium
+  episodes: 40
+  steps_per_episode: 200
+  area_size: null
+  max_cands: 6
+
+model:   # model (shared candidate DQN 6-16-1, 129 parameters)
+  extra_feats: ['hop']
+  lr: 0.0003
+  batch_size: 16
+  gamma: 0.95
+  target_net: true
+  target_sync: 50
+  warm_start: true
+  epsilon: 0.05
+  epsilon_decay: true
+  epsilon_min: 0.01
+  model_bytes_per_param: 4
+
+neighbour_metadata___beacons:   # neighbour metadata / beacons
+  beacon_meta: ['queue', 'energy']
+  beacon_interval_s: 0.5
+  beacon_trigger: false
+  sdn_push_interval_s: 0.0
+
+experience_filtering:   # experience filtering (CMI + critical events + TD error)
+  use_cmi: true
+  threshold: 0.02
+  critical_events: true
+  critical_keep_prob: 1.0
+  use_td_error: true
+  keep_fraction: 0.5
+  replay_mode: null
+  per_alpha: 0.6
+  per_beta: 0.4
+
+clustering:   # clustering (SDN, resource-aware)
+  use_sdn: true
+  sdn_mode: adaptive
+  ch_selection: link_aware
+  max_chs: 6
+  sdn_energy_threshold: 0.7
+  sdn_cpu_threshold: 0.4
+  sdn_energy_max_j: 3.0
+  hysteresis: 0.0
+  incumbent_bonus: 0.0
+  retier_every: 5
+
+learning_pipeline:   # learning pipeline
+  pipeline_mode: async
+  async_round_len: 300
+  train_trigger: every_event
+  learning_scheme: ch_central
+  kappa1: 10
+  kappa2: 2
+  matched_events: true
+
+federated_learning:   # federated learning (adaptive aggregation)
+  fl_mode: adaptive
+  fl_min_updates: 300
+  fl_drift_thr: 0.2
+  fl_min_chs: 2
+  fl_min_gap_episodes: 2
+  fl_max_gap_episodes: 15
+  fl_deliver_drift_thr: 0.1
+  count_fwd_delivery: true
+  fedavg_round_episodes: 10
+
+reward:   # reward
+  packet_reward_weights: [0.3, 0.45, 0.1, 0.15]
+  cont_congestion: false
+
+other:
+
+energy_model:   # first-order radio, identical for every method (pytorch/packet_env.py)
+  battery_j_per_node: 3.0
+  payload_bytes: 128
+  beacon_header_bytes: 10   # existing routing beacon
+  beacon_base_payload_bytes: 4   # existing: hop / path cost + parent
+  beacon_metadata_bytes_per_field: 1   # queue, energy (extra)
+  mcu_energy_per_mac_j: 1.0e-9   # ASSUMED (modelled, not measured)
+  counted_costs: [data_tx_rx, beacons, routing_control, sdn_health, member_to_ch_records, fl_upload, fl_broadcast, fl_weight_delivery, dqn_inference, dqn_training, cmi_filter]
+
+statistics:
+  evaluation_seeds: [0, 1, 2, 3]
+  tuning_seeds: '>= 100 (disjoint from evaluation)'
+  confidence_level: 0.95
+  paired_tests: 'paired t-test vs the reference, Holm correction'
+  pdr_floor_rel_to_best_mean_pdr: 0.95
