@@ -246,10 +246,10 @@ The results must be understood in light of the following limitations.
 - **All learning methods use the same starting point:** They begin with the same hop-cost-based initial model. Tuning showed that this starting model already performs well in this simulator. As a result, learning adds only a small improvement over that starting point. See `docs/TUNING_LOG.md`.
 - **The results do not show that learning always delivers more packets:** Simple methods without learning, such as ETX and energy-aware ETX, are strong comparisons. In the tuning runs, they delivered more packets than the learning methods. The learning methods mainly differ in how much communication and energy they use. See `docs/METRICS_AND_CLAIMS.md` for the claims supported by the results.
 
-## 5. How to cite this work
+<!-- ## 5. How to cite this work
 
 ```text
 M. Y. Zihad and B. Tanchangya, "Resource-Aware Hierarchical Federated Reinforcement Learning for
 Communication and Energy-Efficient Routing in Wireless Sensor Networks," BSc thesis, Dept. of CSE,
 DUET Gazipur, 2026.
-```
+``` -->
