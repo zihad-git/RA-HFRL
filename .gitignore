@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+venv/
+.venv/
+*-env/
+
+# Generated outputs (recreate with scripts/run_all_experiments.py)
+paper_data_bundle/
+paper_data_bundle.zip
+*.mp4
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

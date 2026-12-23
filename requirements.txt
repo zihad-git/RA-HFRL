@@ -1,0 +1,12 @@
+# RA-HFRL v10 - everything the code imports (Python 3.10+)
+torch==2.2.*
+numpy<2
+pandas
+scipy
+matplotlib
+
+# optional: only if you want to read config/default.yaml yourself (no script parses it)
+pyyaml
+
+# optional, for the --record_video option of the experiment scripts: the `ffmpeg` command-line program
+# (Ubuntu / WSL:  sudo apt install ffmpeg).  Without it the experiments still run; only the .mp4 files are skipped.
